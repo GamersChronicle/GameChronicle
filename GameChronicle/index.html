@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GameChronicle | Gaming Timeline & News</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>GameChronicle</h1>
+  <p>Track every game from reveal to today.</p>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Latest</a>
+    <a href="#">Upcoming</a>
+    <a href="#">Games</a>
+  </nav>
+</header>
+
+<section class="feed">
+
+<h2>Add News (Admin)</h2>
+<input id="title" placeholder="Game name">
+<input id="date" type="date">
+<input id="tag" placeholder="Tag (RPG, FPS, etc)">
+<textarea id="text" placeholder="News..."></textarea>
+<button onclick="addPost()">Add</button>
+
+<h2>Filter by Tag</h2>
+<select id="filter" onchange="filterTag()">
+  <option value="all">All</option>
+  <option value="rpg">RPG</option>
+  <option value="fps">FPS</option>
+  <option value="open world">Open World</option>
+</select>
+
+<h2>Timeline</h2>
+<div id="timeline"></div>
+
+</section>
+
+<script>
+let posts = JSON.parse(localStorage.getItem("posts")) || [
+ {title:"GTA VI", date:"2026-02-01", tag:"open world", text:"New trailer in development."},
+ {title:"Cyberpunk 2077", date:"2026-01-15", tag:"rpg", text:"Patch 2.3 released."}
+];
+
+function save() {
+  localStorage.setItem("posts", JSON.stringify(posts));
+}
+
+function render() {
+  const box = document.getElementById("timeline");
+  box.innerHTML = "";
+  posts.sort((a,b)=> new Date(b.date)-new Date(a.date));
+  posts.forEach(p=>{
+    box.innerHTML += `
+    <div class="post" data-tag="${p.tag}">
+      <h3><a href="games/${p.title.toLowerCase().replace(/ /g,'')}.html">${p.title}</a></h3>
+      <p><b>${p.date}</b> • ${p.tag}</p>
+      <p>${p.text}</p>
+    </div>`;
+  });
+}
+
+function addPost(){
+  posts.push({
+    title:title.value,
+    date:date.value,
+    tag:tag.value.toLowerCase(),
+    text:text.value
+  });
+  save();
+  render();
+}
+
+function filterTag(){
+  const val = filter.value;
+  document.querySelectorAll(".post").forEach(p=>{
+    p.style.display = (val=="all" || p.dataset.tag==val) ? "block":"none";
+  });
+}
+
+render();
+</script>
+
+<section class="feed">
+<h2>Upcoming Games</h2>
+
+<div class="post">
+  <h3>GTA VI</h3>
+  <p>Expected: 2026</p>
+</div>
+
+<div class="post">
+  <h3>Assassin’s Creed Hexe</h3>
+  <p>Expected: 2026</p>
+</div>
+
+</section>
+
+  <div class="post">
+    <h3><a href="games/gta6.html">GTA VI</a></h3>
+    <p><b>Feb 2026:</b> Rockstar confirms new trailer is in development.</p>
+  </div>
+
+  <div class="post">
+    <h3><a href="games/cyberpunk.html">Cyberpunk 2077</a></h3>
+    <p><b>Jan 2026:</b> Patch 2.3 released with performance fixes.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 GameChronicle</p>
+</footer>
+
+</body>
+</html>
